@@ -1,0 +1,38 @@
+{
+  "name": "우리집 근처 추천 맛집 — 대전 맛집 도장 깨기",
+  "short_name": "대전 맛집",
+  "description": "대전 5개 구 137곳 실제 맛집 · 백년가게·블루리본·방송소개·전통 노포 · 도장 깨기",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#F7F8FA",
+  "theme_color": "#D63C1A",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
