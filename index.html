@@ -9441,7 +9441,8 @@
       var DONGS = [];
       SHOPS.forEach(function (s) { if (DONGS.indexOf(s.dong) === -1) DONGS.push(s.dong); });
 
-      var state = { gu: ALL, dong: ALL, cat: ALL, band: ALL, time: ALL, feat: ALL, visit: ALL, favOnly: false, q: "" };
+      /* 필터는 그룹마다 여러 값을 고를 수 있어요. 빈 배열이면 '전체'예요. */
+      var state = { gu: [], dong: [], cat: [], band: [], time: [], feat: [], visit: [], favOnly: false, q: "" };
 
       /* ---- 저장값: 식당마다 키 하나씩 ---- */
       var favorites = {};
@@ -9483,24 +9484,25 @@
       /* ---- 구·동 칩 ---- */
       function renderDongChips() {
         var dongs = DONGS.filter(function (d) {
-          if (state.gu === ALL) return true;
-          return SHOPS.some(function (s) { return s.gu === state.gu && s.dong === d; });
+          if (!state.gu.length) return true;
+          return SHOPS.some(function (s) { return state.gu.indexOf(s.gu) !== -1 && s.dong === d; });
         });
+        /* 고른 구에서 빠져 더 이상 고를 수 없는 동네 선택은 정리 */
+        state.dong = state.dong.filter(function (v) { return dongs.indexOf(v) !== -1; });
         dongChips.innerHTML = "";
         var values = [ALL].concat(dongs);
-        if (values.indexOf(state.dong) === -1) state.dong = ALL;
         values.forEach(function (v) {
           var b = document.createElement("button");
           b.type = "button";
           b.className = "chip";
           b.setAttribute("data-value", v);
-          b.setAttribute("aria-pressed", String(v === state.dong));
+          b.setAttribute("aria-pressed", String(v === ALL ? state.dong.length === 0 : state.dong.indexOf(v) !== -1));
           b.textContent = v;
           dongChips.appendChild(b);
         });
       }
 
-      /* ---- 칩 클릭 ---- */
+      /* ---- 칩 클릭: 같은 그룹 안은 여러 개 토글(OR), 그룹끼리는 AND ---- */
       Array.prototype.slice.call(document.querySelectorAll(".chips[data-group]")).forEach(function (group) {
         var key = group.getAttribute("data-group");
         group.addEventListener("click", function (ev) {
@@ -9508,11 +9510,15 @@
           if (!chip || !group.contains(chip)) return;
           var value = chip.getAttribute("data-value");
           if (value === null) return;
-          state[key] = value;
-          if (key === "gu") {
-            state.dong = ALL;
-            renderDongChips();
+          var picked = state[key].slice();
+          if (value === ALL) {
+            picked = [];
+          } else {
+            var at = picked.indexOf(value);
+            if (at === -1) picked.push(value); else picked.splice(at, 1);
           }
+          state[key] = picked;
+          if (key === "gu") renderDongChips();
           apply(true);
         });
       });
@@ -9561,7 +9567,7 @@
           pop(visitBtn);
           s.el.classList.toggle("is-visited", on);
           updateProgress(true);
-          if (state.visit !== ALL) apply(false);
+          if (state.visit.length) apply(false);
           if (liveStatus) liveStatus.textContent = s.name + (on ? " 가본 곳으로 표시했어요." : " 가본 곳 표시를 풀었어요.");
         });
       });
@@ -9585,14 +9591,18 @@
       /* ---- 거르기 ---- */
       function filtered() {
         return SHOPS.filter(function (s) {
-          if (state.gu !== ALL && s.gu !== state.gu) return false;
-          if (state.dong !== ALL && s.dong !== state.dong) return false;
-          if (state.cat !== ALL && s.cat !== state.cat) return false;
-          if (state.band !== ALL && s.band !== state.band) return false;
-          if (state.time !== ALL && s.times.indexOf(state.time) === -1) return false;
-          if (state.feat !== ALL && s.feats.indexOf(state.feat) === -1) return false;
-          if (state.visit === "안 가본 곳만" && hasVisited(s.id)) return false;
-          if (state.visit === "가본 곳만" && !hasVisited(s.id)) return false;
+          if (state.gu.length && state.gu.indexOf(s.gu) === -1) return false;
+          if (state.dong.length && state.dong.indexOf(s.dong) === -1) return false;
+          if (state.cat.length && state.cat.indexOf(s.cat) === -1) return false;
+          if (state.band.length && state.band.indexOf(s.band) === -1) return false;
+          if (state.time.length && !state.time.some(function (t) { return s.times.indexOf(t) !== -1; })) return false;
+          if (state.feat.length && !state.feat.some(function (f) { return s.feats.indexOf(f) !== -1; })) return false;
+          if (state.visit.length) {
+            var wantUnvisited = state.visit.indexOf("안 가본 곳만") !== -1;
+            var wantVisited = state.visit.indexOf("가본 곳만") !== -1;
+            if (wantUnvisited && !wantVisited && hasVisited(s.id)) return false;
+            if (wantVisited && !wantUnvisited && !hasVisited(s.id)) return false;
+          }
           if (state.favOnly && !hasFav(s.id)) return false;
           if (state.q) {
             var tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -9607,22 +9617,22 @@
         });
       }
       function anyFilter() {
-        return state.gu !== ALL || state.dong !== ALL || state.cat !== ALL || state.band !== ALL ||
-          state.time !== ALL || state.feat !== ALL || state.visit !== ALL || state.favOnly || state.q !== "";
+        return state.gu.length > 0 || state.dong.length > 0 || state.cat.length > 0 || state.band.length > 0 ||
+          state.time.length > 0 || state.feat.length > 0 || state.visit.length > 0 || state.favOnly || state.q !== "";
       }
       function summaryText(list) {
         var parts = [];
-        if (state.gu !== ALL) parts.push(state.gu);
-        if (state.dong !== ALL) parts.push(state.dong);
-        if (state.cat !== ALL) parts.push(state.cat);
-        if (state.band !== ALL) parts.push(state.band);
-        if (state.time !== ALL) parts.push(state.time);
-        if (state.feat !== ALL) parts.push(FEAT_TEXT[state.feat] || state.feat);
-        if (state.visit !== ALL) parts.push(state.visit);
+        if (state.gu.length) parts.push(state.gu.join(" · "));
+        if (state.dong.length) parts.push(state.dong.join(" · "));
+        if (state.cat.length) parts.push(state.cat.join(" · "));
+        if (state.band.length) parts.push(state.band.join(" · "));
+        if (state.time.length) parts.push(state.time.join(" · "));
+        if (state.feat.length) parts.push(state.feat.map(function (f) { return FEAT_TEXT[f] || f; }).join(" · "));
+        if (state.visit.length) parts.push(state.visit.join(" · "));
         if (state.favOnly) parts.push("즐겨찾기만");
         if (state.q) parts.push("'" + state.q + "' 검색");
         if (!parts.length) return "모든 조건 · " + list.length + "곳";
-        return parts.join(" · ") + " · " + list.length + "곳";
+        return parts.join(" / ") + " · " + list.length + "곳";
       }
 
       var pickedId = null;
@@ -9631,7 +9641,8 @@
         Array.prototype.slice.call(document.querySelectorAll(".chips[data-group]")).forEach(function (group) {
           var key = group.getAttribute("data-group");
           Array.prototype.slice.call(group.querySelectorAll(".chip")).forEach(function (chip) {
-            chip.setAttribute("aria-pressed", String(chip.getAttribute("data-value") === state[key]));
+            var v = chip.getAttribute("data-value");
+            chip.setAttribute("aria-pressed", String(v === ALL ? state[key].length === 0 : state[key].indexOf(v) !== -1));
           });
         });
         favOnlyBtn.setAttribute("aria-pressed", String(state.favOnly));
@@ -9657,8 +9668,10 @@
         emptyBox.hidden = list.length !== 0;
         if (list.length === 0) {
           var noFav = state.favOnly && Object.keys(favorites).length === 0;
-          var noVisit = state.visit === "가본 곳만" && Object.keys(visited).length === 0;
-          var noUnvisited = state.visit === "안 가본 곳만" && Object.keys(visited).length >= SHOPS.length;
+          var onlyVisited = state.visit.indexOf("가본 곳만") !== -1 && state.visit.indexOf("안 가본 곳만") === -1;
+          var onlyUnvisited = state.visit.indexOf("안 가본 곳만") !== -1 && state.visit.indexOf("가본 곳만") === -1;
+          var noVisit = onlyVisited && Object.keys(visited).length === 0;
+          var noUnvisited = onlyUnvisited && Object.keys(visited).length >= SHOPS.length;
           if (noFav) {
             emptyTitle.textContent = "아직 즐겨찾기한 식당이 없어요";
             emptySub.textContent = "식당 카드의 별을 눌러 즐겨찾기에 담아 보세요.";
@@ -9815,13 +9828,13 @@
       }
 
       function resetAll() {
-        state.gu = ALL;
-        state.dong = ALL;
-        state.cat = ALL;
-        state.band = ALL;
-        state.time = ALL;
-        state.feat = ALL;
-        state.visit = ALL;
+        state.gu = [];
+        state.dong = [];
+        state.cat = [];
+        state.band = [];
+        state.time = [];
+        state.feat = [];
+        state.visit = [];
         state.favOnly = false;
         state.q = "";
         searchInput.value = "";
