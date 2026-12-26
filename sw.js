@@ -1,5 +1,5 @@
 /* 우리집 근처 추천 맛집 PWA 서비스 워커 */
-const CACHE = "daejeon-food-v4";
+const CACHE = "daejeon-food-v5";
 const ASSETS = [
   "./",
   "./index.html",

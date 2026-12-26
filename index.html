@@ -33,7 +33,7 @@
       --b-tv-bg: #FFEDE7; --b-tv-fg: #C23512;
       --b-her-line: #E7C58A; --b-her-fg: #8A5A00;
       --b-mood-bg: #F1ECFF; --b-mood-fg: #5B3FD1;
-      --dot-han: #D95E17; --dot-jung: #D9534F; --dot-il: #2B7BC6; --dot-cafe: #7A4FC4; --dot-yang: #2E7D5B; --dot-asia: #0E8A8A;
+      --dot-han: #D95E17; --dot-jung: #D9534F; --dot-il: #2B7BC6; --dot-cafe: #7A4FC4; --dot-yang: #2E7D5B; --dot-asia: #0E8A8A; --dot-buffet: #B7791F;
       --stamp-text: #FFFFFF;
       --stamp-quiet: rgba(255, 255, 255, .9);
       --stamp-from: #CC3716;
@@ -78,7 +78,7 @@
         --b-tv-bg: #3A1E16; --b-tv-fg: #FFA38C;
         --b-her-line: #5E4520; --b-her-fg: #E8C078;
         --b-mood-bg: #241F3D; --b-mood-fg: #C0B0FF;
-        --dot-han: #FF9A5C; --dot-jung: #FF8A80; --dot-il: #7FC0F0; --dot-cafe: #B79AF0; --dot-yang: #6FD3A3; --dot-asia: #5CC8C8;
+        --dot-han: #FF9A5C; --dot-jung: #FF8A80; --dot-il: #7FC0F0; --dot-cafe: #B79AF0; --dot-yang: #6FD3A3; --dot-asia: #5CC8C8; --dot-buffet: #E3B45C;
         --stamp-from: #C43514;
         --stamp-to: #A02A0B;
         --stamp-glow: rgba(255, 170, 120, .10);
@@ -289,6 +289,7 @@
     [data-cat="카페"] { --dot: var(--dot-cafe); }
     [data-cat="양식"] { --dot: var(--dot-yang); }
     [data-cat="아시안"] { --dot: var(--dot-asia); }
+    [data-cat="뷔페"] { --dot: var(--dot-buffet); }
     .badge.cat, .badge.dong, .badge.time { background: var(--fill); color: var(--text-2); }
     .badge.drink { background: var(--fill-2); color: var(--text-2); }
     .badge.bnk { background: var(--b-solid-bg); color: var(--b-solid-fg); }
@@ -720,7 +721,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="대전 맛집" />
   <meta name="application-name" content="대전 맛집" />
-  <meta name="description" content="대전 5개 구 265곳 실제 맛집 · 백년가게·블루리본·방송소개·전통 노포 · 도장 깨기" />
+  <meta name="description" content="대전 5개 구 269곳 실제 맛집 · 백년가게·블루리본·방송소개·전통 노포 · 도장 깨기" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png" />
@@ -730,16 +731,16 @@
     <header class="top">
       <div class="title-box">
         <h1>우리집 근처 추천 맛집</h1>
-        <p class="title-desc">백년가게·블루리본·방송소개 대전 5개 구 검증 맛집 <strong>265곳</strong>을 골라 보고, 가본 곳엔 도장을 찍어 보세요.</p>
+        <p class="title-desc">백년가게·블루리본·방송소개 대전 5개 구 검증 맛집 <strong>269곳</strong>을 골라 보고, 가본 곳엔 도장을 찍어 보세요.</p>
       </div>
     </header>
 
     <section class="stamp" aria-label="대전 맛집 도장 깨기">
       <div class="stamp-row">
         <span class="stamp-title">대전 맛집 도장 깨기</span>
-        <span class="stamp-count"><strong id="visitedCount">0</strong> / 265곳 방문</span>
+        <span class="stamp-count"><strong id="visitedCount">0</strong> / 269곳 방문</span>
       </div>
-      <div class="progress" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="265" aria-valuenow="0" aria-label="방문 진행률"><span class="progress-fill" id="progressFill"></span></div>
+      <div class="progress" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="269" aria-valuenow="0" aria-label="방문 진행률"><span class="progress-fill" id="progressFill"></span></div>
       <p class="stamp-note">가본 식당은 카드의 ‘가본 곳’을 눌러 도장을 찍어 보세요. 조건에서 ‘안 가본 곳만’을 고르면 아직 못 가본 집만 골라 줍니다.</p>
     </section>
 
@@ -1027,11 +1028,15 @@
           <a class="map-link pick-map" data-pick-map="coffee-mansion" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8C%80%EC%A0%84%20%EC%A4%91%EA%B5%AC%20%EB%8C%80%ED%9D%A5%EB%8F%99%20%EB%A7%9B%EC%A7%91" target="_blank" rel="noopener" hidden>지도 앱에서 열기</a>
           <a class="map-link pick-map" data-pick-map="daejeon-daepajip" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8C%80%EC%A0%84%20%EC%A4%91%EA%B5%AC%20%EB%8C%80%ED%9D%A5%EB%8F%99%20%EB%A7%9B%EC%A7%91" target="_blank" rel="noopener" hidden>지도 앱에서 열기</a>
           <a class="map-link pick-map" data-pick-map="munseon" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8C%80%EC%A0%84%20%EC%A4%91%EA%B5%AC%20%EB%8C%80%ED%9D%A5%EB%8F%99%20%EB%A7%9B%EC%A7%91" target="_blank" rel="noopener" hidden>지도 앱에서 열기</a>
+          <a class="map-link pick-map" data-pick-map="gome-square-dunsan" href="https://maps.google.com/?cid=9825071067486407992&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" hidden>지도 앱에서 열기</a>
+          <a class="map-link pick-map" data-pick-map="barmi-shabu-tanbang-rodeo" href="https://maps.google.com/?cid=2201805934506147658&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" hidden>지도 앱에서 열기</a>
+          <a class="map-link pick-map" data-pick-map="barmi-shabu-yuseong" href="https://maps.google.com/?cid=8781397430053061087&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" hidden>지도 앱에서 열기</a>
+          <a class="map-link pick-map" data-pick-map="barmi-shabu-gwanjeo" href="https://maps.google.com/?cid=10538706627215012078&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener" hidden>지도 앱에서 열기</a>
         </div>
       </div>
 
       <button type="button" class="primary-btn" id="rollBtn">오늘 뭐 먹지</button>
-      <p class="pool-note" id="poolNote">식당 265곳 중에서 골라요.</p>
+      <p class="pool-note" id="poolNote">식당 269곳 중에서 골라요.</p>
     </section>
 
     <section class="filters card" aria-labelledby="filterTitle">
@@ -1039,7 +1044,7 @@
         <h2 class="section-title" id="filterTitle">조건 고르기</h2>
         <button type="button" class="clear-btn" id="clearBtn" hidden>초기화</button>
       </div>
-      <p class="filter-summary is-all" id="filterSummary">모든 조건 · 265곳</p>
+      <p class="filter-summary is-all" id="filterSummary">모든 조건 · 269곳</p>
 
       <div class="search-row">
         <label class="sr-only" for="searchInput">가게명·메뉴·동네 검색</label>
@@ -1077,6 +1082,7 @@
           <button type="button" class="chip" data-value="카페" aria-pressed="false"><span class="dot" data-cat="카페" aria-hidden="true"></span>카페</button>
           <button type="button" class="chip" data-value="양식" aria-pressed="false"><span class="dot" data-cat="양식" aria-hidden="true"></span>양식</button>
           <button type="button" class="chip" data-value="아시안" aria-pressed="false"><span class="dot" data-cat="아시안" aria-hidden="true"></span>아시안</button>
+          <button type="button" class="chip" data-value="뷔페" aria-pressed="false"><span class="dot" data-cat="뷔페" aria-hidden="true"></span>뷔페</button>
         </div>
       </div>
 
@@ -1138,7 +1144,7 @@
 
     <section aria-labelledby="listTitle">
       <div class="list-head">
-        <h2 class="section-title" id="listTitle">식당 <span class="list-count" id="listCount">265곳</span></h2>
+        <h2 class="section-title" id="listTitle">식당 <span class="list-count" id="listCount">269곳</span></h2>
       </div>
 
       <div class="shop-grid" id="shopGrid">
@@ -9382,6 +9388,130 @@
             <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%8C%80%EC%A0%84%20%EC%A4%91%EA%B5%AC%20%EB%8C%80%ED%9D%A5%EB%8F%99%20%EB%A7%9B%EC%A7%91" target="_blank" rel="noopener">지도 앱에서 열기</a>
           </div>
         </article>
+        <article class="shop-card" data-id="gome-square-dunsan" data-gu="서구" data-dong="탄방동" data-cat="뷔페" data-price="31900" data-band="2만원 이상" data-time="점심 저녁" data-drink="1" data-feat="깔끔분위기">
+          <div class="shop-top">
+            <div class="shop-badges">
+              <span class="badge dong">탄방동</span>
+              <span class="badge cat" data-cat="뷔페"><span class="dot" aria-hidden="true"></span>뷔페</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="visit-btn" aria-pressed="false" aria-label="고메스퀘어 대전둔산직영점 가본 곳 표시"><svg class="check-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg><span>가본 곳</span></button>
+              <button type="button" class="star" aria-pressed="false" aria-label="고메스퀘어 대전둔산직영점 즐겨찾기 추가"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.27 5.82.85-4.21 4.1.99 5.79L12 16.78l-5.2 2.73.99-5.79-4.21-4.1 5.82-.85L12 3.5z"/></svg></button>
+            </div>
+          </div>
+          <h3 class="shop-name"><span class="shop-name-text">고메스퀘어 대전둔산직영점</span><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg>가본 곳</span></h3>
+          <div class="badges feat-badges">
+            <span class="badge mood">깔끔·분위기</span>
+          </div>
+          <div class="menu-box" aria-label="대표 메뉴와 가격">
+            <div class="menu-row"><span class="menu-name">평일 런치</span><span class="menu-price">31,900원</span></div>
+            <div class="menu-row sub"><span class="menu-name">평일 디너</span><span class="menu-price">35,900원</span></div>
+            <div class="menu-row sub"><span class="menu-name">주말·공휴일</span><span class="menu-price">39,900원</span></div>
+          </div>
+          <p class="shop-desc">초밥·회·해산물부터 한식·중식·양식·아시안까지 180여 가지를 차리는 프리미엄 초밥 뷔페. 평일 런치 31,900원, 평일 디너 35,900원, 주말·공휴일 39,900원(성인 100분 이용).</p>
+          <div class="shop-meta">
+            <div class="meta-row"><span class="m-k">가격대</span><span class="m-v band-text">2만원 이상</span></div>
+            <div class="meta-row"><span class="m-k">주소</span><span class="m-v addr">대전 서구 둔산중로 20 아르누보팰리스 지하 1층</span></div>
+            <div class="meta-row"><span class="m-k">영업 팁</span><span class="m-v tip-text">매일 11:00~21:30(라스트오더 20:30) · 100분 이용 · 생맥주 무제한 · 건물 지하주차장</span></div>
+          </div>
+          <div class="shop-foot">
+            <div class="badges time-badges"><span class="badge time">점심</span><span class="badge time">저녁</span><span class="badge drink">저녁·술 한잔</span></div>
+            <a class="map-link" href="https://maps.google.com/?cid=9825071067486407992&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">지도 앱에서 열기</a>
+          </div>
+        </article>
+        <article class="shop-card" data-id="barmi-shabu-tanbang-rodeo" data-gu="서구" data-dong="탄방동" data-cat="한식" data-price="17800" data-band="1~2만원" data-time="점심 저녁" data-drink="0" data-feat="깔끔분위기">
+          <div class="shop-top">
+            <div class="shop-badges">
+              <span class="badge dong">탄방동</span>
+              <span class="badge cat" data-cat="한식"><span class="dot" aria-hidden="true"></span>한식</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="visit-btn" aria-pressed="false" aria-label="바르미 샤브샤브n칼국수 탄방로데오점 가본 곳 표시"><svg class="check-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg><span>가본 곳</span></button>
+              <button type="button" class="star" aria-pressed="false" aria-label="바르미 샤브샤브n칼국수 탄방로데오점 즐겨찾기 추가"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.27 5.82.85-4.21 4.1.99 5.79L12 16.78l-5.2 2.73.99-5.79-4.21-4.1 5.82-.85L12 3.5z"/></svg></button>
+            </div>
+          </div>
+          <h3 class="shop-name"><span class="shop-name-text">바르미 샤브샤브n칼국수 탄방로데오점</span><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg>가본 곳</span></h3>
+          <div class="badges feat-badges">
+            <span class="badge mood">깔끔·분위기</span>
+          </div>
+          <div class="menu-box" aria-label="대표 메뉴와 가격">
+            <div class="menu-row"><span class="menu-name">쇠고기 샤브(평일 점심)</span><span class="menu-price">17,800원</span></div>
+            <div class="menu-row sub"><span class="menu-name">소고기 샤브 무한리필</span><span class="menu-price">22,800원</span></div>
+            <div class="menu-row sub"><span class="menu-name">대표 샤브(해산물+소고기)</span><span class="menu-price">22,800원</span></div>
+          </div>
+          <p class="shop-desc">샐러드바·칼국수와 함께 즐기는 샤브샤브 무한리필. 쇠고기 샤브 평일 점심 17,800원(평일 저녁 18,800원·주말 19,800원), 소고기 샤브 무한리필 22,800원.</p>
+          <div class="shop-meta">
+            <div class="meta-row"><span class="m-k">가격대</span><span class="m-v band-text">1~2만원</span></div>
+            <div class="meta-row"><span class="m-k">주소</span><span class="m-v addr">대전 서구 문정로 77 로데오타운 3층 301호</span></div>
+            <div class="meta-row"><span class="m-k">영업 팁</span><span class="m-v tip-text">매일 11:00~22:00(라스트오더 21:00) · 로데오타운 3층 · 주차 가능</span></div>
+          </div>
+          <div class="shop-foot">
+            <div class="badges time-badges"><span class="badge time">점심</span><span class="badge time">저녁</span></div>
+            <a class="map-link" href="https://maps.google.com/?cid=2201805934506147658&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">지도 앱에서 열기</a>
+          </div>
+        </article>
+        <article class="shop-card" data-id="barmi-shabu-yuseong" data-gu="유성구" data-dong="봉명동" data-cat="한식" data-price="17800" data-band="1~2만원" data-time="점심 저녁" data-drink="0" data-feat="깔끔분위기">
+          <div class="shop-top">
+            <div class="shop-badges">
+              <span class="badge dong">봉명동</span>
+              <span class="badge cat" data-cat="한식"><span class="dot" aria-hidden="true"></span>한식</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="visit-btn" aria-pressed="false" aria-label="바르미 샤브샤브n칼국수 유성점 가본 곳 표시"><svg class="check-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg><span>가본 곳</span></button>
+              <button type="button" class="star" aria-pressed="false" aria-label="바르미 샤브샤브n칼국수 유성점 즐겨찾기 추가"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.27 5.82.85-4.21 4.1.99 5.79L12 16.78l-5.2 2.73.99-5.79-4.21-4.1 5.82-.85L12 3.5z"/></svg></button>
+            </div>
+          </div>
+          <h3 class="shop-name"><span class="shop-name-text">바르미 샤브샤브n칼국수 유성점</span><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg>가본 곳</span></h3>
+          <div class="badges feat-badges">
+            <span class="badge mood">깔끔·분위기</span>
+          </div>
+          <div class="menu-box" aria-label="대표 메뉴와 가격">
+            <div class="menu-row"><span class="menu-name">쇠고기 샤브(평일 점심)</span><span class="menu-price">17,800원</span></div>
+            <div class="menu-row sub"><span class="menu-name">소고기 샤브 무한리필</span><span class="menu-price">22,800원</span></div>
+            <div class="menu-row sub"><span class="menu-name">한우 샤브</span><span class="menu-price">20,800원</span></div>
+          </div>
+          <p class="shop-desc">샐러드바·칼국수와 함께 즐기는 샤브샤브 무한리필. 쇠고기 샤브 평일 점심 17,800원, 한우 샤브 20,800원, 소고기 샤브 무한리필 22,800원.</p>
+          <div class="shop-meta">
+            <div class="meta-row"><span class="m-k">가격대</span><span class="m-v band-text">1~2만원</span></div>
+            <div class="meta-row"><span class="m-k">주소</span><span class="m-v addr">대전 유성구 대학로 39-10 엔터팰리스 2층 201호</span></div>
+            <div class="meta-row"><span class="m-k">영업 팁</span><span class="m-v tip-text">매일 11:00~22:00 · 유성온천역 도보 약 5분 · 건물 지하주차장</span></div>
+          </div>
+          <div class="shop-foot">
+            <div class="badges time-badges"><span class="badge time">점심</span><span class="badge time">저녁</span></div>
+            <a class="map-link" href="https://maps.google.com/?cid=8781397430053061087&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">지도 앱에서 열기</a>
+          </div>
+        </article>
+        <article class="shop-card" data-id="barmi-shabu-gwanjeo" data-gu="서구" data-dong="관저동" data-cat="한식" data-price="17800" data-band="1~2만원" data-time="점심 저녁" data-drink="0" data-feat="깔끔분위기">
+          <div class="shop-top">
+            <div class="shop-badges">
+              <span class="badge dong">관저동</span>
+              <span class="badge cat" data-cat="한식"><span class="dot" aria-hidden="true"></span>한식</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="visit-btn" aria-pressed="false" aria-label="바르미 샤브샤브n칼국수 관저점 가본 곳 표시"><svg class="check-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg><span>가본 곳</span></button>
+              <button type="button" class="star" aria-pressed="false" aria-label="바르미 샤브샤브n칼국수 관저점 즐겨찾기 추가"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l2.6 5.27 5.82.85-4.21 4.1.99 5.79L12 16.78l-5.2 2.73.99-5.79-4.21-4.1 5.82-.85L12 3.5z"/></svg></button>
+            </div>
+          </div>
+          <h3 class="shop-name"><span class="shop-name-text">바르미 샤브샤브n칼국수 관저점</span><span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg>가본 곳</span></h3>
+          <div class="badges feat-badges">
+            <span class="badge mood">깔끔·분위기</span>
+          </div>
+          <div class="menu-box" aria-label="대표 메뉴와 가격">
+            <div class="menu-row"><span class="menu-name">쇠고기 샤브(평일 점심)</span><span class="menu-price">17,800원</span></div>
+            <div class="menu-row sub"><span class="menu-name">대표 샤브(해산물+소고기)</span><span class="menu-price">21,800원</span></div>
+            <div class="menu-row sub"><span class="menu-name">한우 샤브</span><span class="menu-price">20,800원</span></div>
+          </div>
+          <p class="shop-desc">샐러드바·칼국수와 함께 즐기는 샤브샤브 무한리필. 쇠고기 샤브 평일 점심 17,800원, 대표 샤브(해산물+소고기) 21,800원, 한우 샤브 20,800원.</p>
+          <div class="shop-meta">
+            <div class="meta-row"><span class="m-k">가격대</span><span class="m-v band-text">1~2만원</span></div>
+            <div class="meta-row"><span class="m-k">주소</span><span class="m-v addr">대전 서구 도안대로 37 한솔상가 2층</span></div>
+            <div class="meta-row"><span class="m-k">영업 팁</span><span class="m-v tip-text">매일 11:00~22:00 · 한솔상가 2층 · 주차 가능</span></div>
+          </div>
+          <div class="shop-foot">
+            <div class="badges time-badges"><span class="badge time">점심</span><span class="badge time">저녁</span></div>
+            <a class="map-link" href="https://maps.google.com/?cid=10538706627215012078&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">지도 앱에서 열기</a>
+          </div>
+        </article>
       </div>
 
       <div class="empty card" id="emptyBox" hidden>
@@ -9391,7 +9521,7 @@
       </div>
     </section>
 
-    <p class="footnote">대전 5개 구 실제 매장 정보 기준이에요 · 2026년 12월 확인<br />가격대는 대표 메뉴 가격 기준(공유 메뉴는 1그릇) · 영업시간과 가격은 바뀔 수 있어요<br />지도 앱 링크는 84곳은 가게 위치로, 나머지는 해당 동·구 맛집 검색으로 열려요</p>
+    <p class="footnote">대전 5개 구 실제 매장 정보 기준이에요 · 2026년 12월 확인<br />가격대는 대표 메뉴 가격 기준(공유 메뉴는 1그릇) · 영업시간과 가격은 바뀔 수 있어요<br />지도 앱 링크는 88곳은 가게 위치로, 나머지는 해당 동·구 맛집 검색으로 열려요</p>
     <p class="sr-only" id="liveStatus" aria-live="polite"></p>
   </main>
 
